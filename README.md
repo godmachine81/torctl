@@ -1,19 +1,27 @@
-# torctl — Linux LAN Tor SOCKS5 Gateway & Circuit CLI
+# torctl
 
-Shared, LAN-only Tor SOCKS5 proxy (`:9050`) with stream isolation, `torctl` (`start|stop|restart|status|newip|clean-ip|country`), and non-intrusive desktop notifications.
+Cross-distro Linux LAN Tor SOCKS5 proxy (`:9050`), circuit rotation CLI, and desktop notifier.
+
+## Key Features
+- **LAN Gateway:** Runs a shared local SOCKS5 proxy on port `9050` with stream isolation.
+- **Circuit Control:** Manage services, request fresh exit nodes, or pin countries via `torctl`.
+- **Desktop Alerts:** Debounced notifications report IP and circuit updates cleanly.
 
 ## Quick Start
-1. Server: `sudo ./install-server.sh <user> [user@client]`
-2. Client: `./install-client.sh <server-ip>`
-3. Docs: See `docs/INSTALL.md`, `docs/FIREFOX_SETUP.md`, and `docs/TROUBLESHOOTING.md`.
+1. **Server:** Run `sudo ./install-server.sh <user> [user@client]` on the gateway machine.
+2. **Client:** Run `./install-client.sh <server-ip>` on LAN workstations.
+3. **Guides:** Read `docs/INSTALL.md`, `docs/FIREFOX_SETUP.md`, and `docs/TROUBLESHOOTING.md`.
 
-## License & Attribution
-
-Developed and maintained by **Ricky Lance Poore** (TekPro@duck.com) as an open-source personal project shared freely with the community.
-
-- **Free to Use & Redistribute:** You are welcome to use, modify, and redistribute this software for personal or commercial purposes under the terms of the accompanying `LICENSE` file.
-- **Commercial Credit Courtesy:** If you incorporate this project into a commercial product or paid service, please include visible attribution crediting **Ricky Lance Poore** in your documentation, about page, or release notes.
+## CLI Commands
+- `torctl start | stop | restart | status` — Control and inspect the Tor daemon.
+- `torctl newip` — Request a new Tor circuit (`SIGNAL NEWNYM`).
+- `torctl clean-ip` — Rotate circuits until a fresh exit IP is verified.
+- `torctl country <cc>` — Pin exit nodes to a two-letter country code (e.g., `us`, `de`).
 
 ## Companion Projects
-- **[vpnctl](https://github.com/godmachine81/vpnctl)** — WireGuard SOCKS5h counterpart (`:1080`) for per-command VPN tunneling with zero system-wide route changes.
-- **[duckai-bridge](https://github.com/godmachine81/duckai-bridge)** — Self-hosted OpenAI-compatible LAN API (`:9000/v1`) powered by a self-cycling WireGuard pool.
+- **vpnctl** — WireGuard `SOCKS5h` gateway (`:1080`) for per-command VPN routing.
+- **duckai-bridge** — Local OpenAI-compatible LAN API (`:9000/v1`) backed by rotating tunnels.
+
+## Credits & License
+- Built on the open-source Tor Project daemon and control protocol.
+- Maintained by **Ricky Lance Poore** (`TekPro@duck.com`). See `LICENSE` for terms.
